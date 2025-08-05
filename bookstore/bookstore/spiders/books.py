@@ -11,7 +11,7 @@ class BooksSpider(scrapy.Spider):
           item = BookstoreItem()
           item['bookname'] = book.css('h3 a::attr(title)').get()
           item['price'] = book.css('p.price_color::text').get()
-          item['available'] = book.css('p.instock.availability::text').get()[-1].strip()
+          item['available'] =item['available'] = ''.join(book.css('p.instock.availability::text').getall()).strip()
           yield item
         next_page = response.css('li.next a::attr(href)').get()
         if next_page:
